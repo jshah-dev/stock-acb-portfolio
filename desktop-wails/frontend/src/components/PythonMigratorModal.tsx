@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
 import { MigrationPreview, MigrationResult } from '../types/models';
+import { ResizableModal } from './ui/ResizableModal';
 import { Database, ShieldCheck, CheckCircle2, AlertCircle, X, ArrowRight, Loader2, FolderOpen } from 'lucide-react';
 
 const formatError = (err: unknown, fallback: string): string => {
@@ -95,8 +96,14 @@ export const PythonMigratorModal: React.FC = () => {
   if (!isMigratorOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col">
+    <ResizableModal
+      defaultWidth={640}
+      defaultHeight={540}
+      minWidth={440}
+      minHeight={340}
+      storageKey="modal_migrator"
+      onBackdropClick={() => setIsMigratorOpen(false)}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -121,7 +128,7 @@ export const PythonMigratorModal: React.FC = () => {
         </div>
 
         {/* Content */}
-        <div className="p-5 space-y-4 text-xs">
+        <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4 text-xs">
           {/* Safety Guarantee Notice */}
           <div className="bg-emerald-950/40 border border-emerald-800/60 rounded-xl p-3 flex items-start gap-2.5 text-emerald-200">
             <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
@@ -274,8 +281,7 @@ export const PythonMigratorModal: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </ResizableModal>
   );
 };
 

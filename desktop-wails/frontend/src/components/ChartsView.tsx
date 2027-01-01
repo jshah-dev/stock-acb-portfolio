@@ -4,6 +4,7 @@ import ReactEChartsRaw from 'echarts-for-react';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
 import { Holding } from '../types/models';
+import { ResizableModal } from './ui/ResizableModal';
 import {
   Users,
   Maximize2,
@@ -552,8 +553,15 @@ export const ChartsView: React.FC<Props> = ({ holdings }) => {
       {/* Zoomed Analytical Pop-up Modal */}
       {/* ------------------------------------------------------------- */}
       {zoomedChart && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-6xl h-[88vh] shadow-2xl flex flex-col overflow-hidden">
+        <ResizableModal
+          defaultWidth={1080}
+          defaultHeight={680}
+          minWidth={520}
+          minHeight={360}
+          storageKey="modal_chart_zoom"
+          backdropClassName="backdrop-blur-md"
+          onBackdropClick={() => setZoomedChart(null)}
+        >
             {/* Modal Header */}
             <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -584,24 +592,24 @@ export const ChartsView: React.FC<Props> = ({ holdings }) => {
             </div>
 
             {/* Modal Body */}
-            <div className="flex-1 overflow-hidden p-4 flex flex-col lg:flex-row gap-4">
+            <div className="flex-1 min-h-0 overflow-hidden p-3 sm:p-4 flex flex-col lg:flex-row gap-3 sm:gap-4">
               {/* Left Canvas: High-res Chart */}
-              <div className="flex-1 bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 flex flex-col">
-                <div className="flex-1 min-h-[420px]">
+              <div className="flex-1 min-h-0 min-w-0 bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 flex flex-col">
+                <div className="flex-1 min-h-[240px]">
                   {zoomedChart === 'donut' && (
-                    <ReactECharts option={getDonutOption(true)} notMerge={true} style={{ height: '100%', minHeight: '440px', width: '100%' }} />
+                    <ReactECharts option={getDonutOption(true)} notMerge={true} style={{ height: '100%', width: '100%' }} />
                   )}
                   {zoomedChart === 'recovery' && (
-                    <ReactECharts option={getRecoveryOption(true)} notMerge={true} style={{ height: '100%', minHeight: '440px', width: '100%' }} />
+                    <ReactECharts option={getRecoveryOption(true)} notMerge={true} style={{ height: '100%', width: '100%' }} />
                   )}
                   {zoomedChart === 'pnl' && (
-                    <ReactECharts option={getPnlOption(true)} notMerge={true} style={{ height: '100%', minHeight: '440px', width: '100%' }} />
+                    <ReactECharts option={getPnlOption(true)} notMerge={true} style={{ height: '100%', width: '100%' }} />
                   )}
                 </div>
               </div>
 
               {/* Right Side: Analytical Data Table */}
-              <div className="w-full lg:w-96 bg-slate-950/80 border border-slate-800/80 rounded-xl flex flex-col overflow-hidden">
+              <div className="w-full lg:w-80 xl:w-96 shrink-0 max-h-48 lg:max-h-none bg-slate-950/80 border border-slate-800/80 rounded-xl flex flex-col overflow-hidden">
                 <div className="p-3 bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-slate-200 flex items-center gap-2">
                   <Table className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Breakdown Data Ledger</span>
@@ -687,8 +695,7 @@ export const ChartsView: React.FC<Props> = ({ holdings }) => {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+        </ResizableModal>
       )}
     </div>
   );

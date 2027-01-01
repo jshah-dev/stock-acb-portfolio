@@ -286,13 +286,13 @@ export const DividendsView: React.FC = () => {
   }, [editingDividend]);
 
   return (
-    <div className="flex-1 overflow-auto p-4 flex flex-col gap-4">
+    <div className="flex-1 min-h-0 overflow-auto p-2.5 sm:p-4 flex flex-col gap-3">
       {/* Dividends Container */}
-      <div className="flex-1 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm flex flex-col min-h-[480px]">
+      <div className="flex-1 min-h-0 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm flex flex-col">
         {/* Simplified Compact Toolbar */}
-        <div className="p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-2.5 sm:p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
           {/* Left: Account Selector Dropdown, Indian FY Filter & Symbol Search */}
-          <div className="flex items-center gap-2.5 flex-wrap flex-1 min-w-[320px]">
+          <div className="flex items-center gap-2 flex-wrap flex-1 min-w-[200px]">
             {/* Account Selector */}
             <div className="relative flex items-center">
               <Users className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 absolute left-2.5 pointer-events-none" />

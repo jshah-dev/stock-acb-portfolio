@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
+import { ResizableModal } from './ui/ResizableModal';
 import { GitCompare, X, Plus, Trash2, ArrowRight } from 'lucide-react';
 
 export const SymbolMappingModal: React.FC = () => {
@@ -42,8 +43,14 @@ export const SymbolMappingModal: React.FC = () => {
   if (!isSymbolMappingOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col">
+    <ResizableModal
+      defaultWidth={780}
+      defaultHeight={540}
+      minWidth={480}
+      minHeight={340}
+      storageKey="modal_symbol_mapping"
+      onBackdropClick={() => setIsSymbolMappingOpen(false)}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -106,7 +113,7 @@ export const SymbolMappingModal: React.FC = () => {
         </div>
 
         {/* Mappings Table */}
-        <div className="flex-1 overflow-auto max-h-96">
+        <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead className="bg-slate-950 sticky top-0 border-b border-slate-800 text-slate-400">
               <tr>
@@ -165,8 +172,7 @@ export const SymbolMappingModal: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+    </ResizableModal>
   );
 };
 

@@ -4,6 +4,7 @@ import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
 import { Account } from '../types/models';
 import { Tooltip } from './ui/Tooltip';
+import { ResizableModal } from './ui/ResizableModal';
 import { Users, X, Plus, Trash2, Edit3, AlertCircle } from 'lucide-react';
 
 export const AccountManagerModal: React.FC = () => {
@@ -120,8 +121,19 @@ export const AccountManagerModal: React.FC = () => {
   if (!isAccountManagerOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
+    <ResizableModal
+      defaultWidth={760}
+      defaultHeight={580}
+      minWidth={460}
+      minHeight={360}
+      storageKey="modal_accounts"
+      onBackdropClick={() => {
+        setErrorMsg('');
+        setConfirmDeleteId(null);
+        setEditingAccount(null);
+        setIsAccountManagerOpen(false);
+      }}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -204,7 +216,7 @@ export const AccountManagerModal: React.FC = () => {
         </div>
 
         {/* Accounts Table */}
-        <div className="flex-1 overflow-auto max-h-96">
+        <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead className="bg-slate-950 sticky top-0 border-b border-slate-800 text-slate-400">
               <tr>
@@ -377,7 +389,6 @@ export const AccountManagerModal: React.FC = () => {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </ResizableModal>
   );
 };

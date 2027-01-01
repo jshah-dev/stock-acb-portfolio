@@ -122,11 +122,11 @@ export const HoldingsTable: React.FC<Props> = ({ holdings = [], includeDividends
   }, [filteredHoldings, sortField, sortOrder]);
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden mx-4 mb-4 shadow-sm">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden mx-2.5 sm:mx-4 mb-2.5 sm:mb-4 shadow-sm">
       {/* Table Toolbar: Account Dropdown, Search Bar, Global Filters */}
-      <div className="p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-2.5 sm:p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Account Selector Dropdown & Search Input */}
-        <div className="flex items-center gap-3 flex-1 min-w-[320px] max-w-2xl">
+        <div className="flex items-center flex-wrap sm:flex-nowrap gap-2.5 flex-1 min-w-[200px] sm:min-w-[260px] max-w-2xl">
           {/* Account Selector Dropdown */}
           <div className="relative flex items-center">
             <Users className="w-3.5 h-3.5 text-emerald-400 absolute left-2.5 pointer-events-none" />
@@ -220,8 +220,8 @@ export const HoldingsTable: React.FC<Props> = ({ holdings = [], includeDividends
       </div>
 
       {/* Table Scroll Container */}
-      <div className="flex-1 overflow-auto">
-        <table className="w-full text-left border-collapse text-xs">
+      <div className="flex-1 min-h-0 overflow-auto">
+        <table className="w-full min-w-[860px] text-left border-collapse text-xs">
           <thead className="bg-slate-950/90 sticky top-0 z-10 border-b border-slate-800 shadow-sm backdrop-blur">
             <tr className="border-l-[4px] border-l-transparent">
               <th

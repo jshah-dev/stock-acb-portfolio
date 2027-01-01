@@ -5,6 +5,7 @@ import { useStore } from '../store/useStore';
 import { Dividend } from '../types/models';
 import { INDIAN_FY_OPTIONS, getIndianFY } from '../types/financialYear';
 import { Tooltip } from './ui/Tooltip';
+import { ResizableModal } from './ui/ResizableModal';
 import { X, Search, Trash2, Coins, TrendingUp, Plus, Users, Calendar, Edit3, ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
 
 export const DividendAuditModal: React.FC = () => {
@@ -199,8 +200,15 @@ export const DividendAuditModal: React.FC = () => {
   if (!isDividendAuditOpen || !dividendAuditSymbol) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in">
+    <ResizableModal
+      defaultWidth={1040}
+      defaultHeight={680}
+      minWidth={560}
+      minHeight={380}
+      storageKey="modal_dividend_audit"
+      className="animate-in fade-in"
+      onBackdropClick={closeDividendAuditModal}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -553,7 +561,7 @@ export const DividendAuditModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="p-3 pr-8 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 shrink-0">
           <div>
             Showing <strong className="text-slate-900 dark:text-white font-bold">{filteredDividends.length}</strong> of{' '}
             <strong className="text-slate-900 dark:text-white font-bold">{safeDividends.length}</strong> dividend payouts for{' '}
@@ -706,7 +714,6 @@ export const DividendAuditModal: React.FC = () => {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </ResizableModal>
   );
 };

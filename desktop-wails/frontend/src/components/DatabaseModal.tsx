@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
 import { AutoBackupStatus } from '../types/models';
+import { ResizableModal } from './ui/ResizableModal';
 import {
   Database,
   X,
@@ -201,8 +202,15 @@ export const DatabaseModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl overflow-hidden animate-in fade-in">
+    <ResizableModal
+      defaultWidth={760}
+      defaultHeight={660}
+      minWidth={480}
+      minHeight={380}
+      storageKey="modal_database"
+      className="animate-in fade-in"
+      onBackdropClick={() => setIsDatabaseOpen(false)}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -227,7 +235,7 @@ export const DatabaseModal: React.FC = () => {
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-6 overflow-y-auto max-h-[75vh]">
+        <div className="flex-1 min-h-0 p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
           {/* Active Database Card */}
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
@@ -283,7 +291,7 @@ export const DatabaseModal: React.FC = () => {
 
             {/* Row Counts Metric Grid */}
             {dbInfo && (
-              <div className="grid grid-cols-4 gap-2 pt-1 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
                 <div className="bg-slate-900/90 border border-slate-800/80 rounded-lg p-2">
                   <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
                     <Users className="w-3 h-3 text-cyan-400" /> Accounts
@@ -658,7 +666,7 @@ export const DatabaseModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-950/80 border-t border-slate-800 flex items-center justify-end">
+        <div className="p-4 pr-8 bg-slate-950/80 border-t border-slate-800 flex items-center justify-end shrink-0">
           <button
             type="button"
             onClick={() => setIsDatabaseOpen(false)}
@@ -667,7 +675,6 @@ export const DatabaseModal: React.FC = () => {
             Close
           </button>
         </div>
-      </div>
-    </div>
+    </ResizableModal>
   );
 };

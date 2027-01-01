@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
+import { ResizableModal } from './ui/ResizableModal';
 import { Scale, X, Plus, Trash2 } from 'lucide-react';
 
 export const AdjustmentsModal: React.FC = () => {
@@ -67,8 +68,14 @@ export const AdjustmentsModal: React.FC = () => {
   if (!isAdjustmentsOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[85vh] shadow-2xl overflow-hidden flex flex-col">
+    <ResizableModal
+      defaultWidth={960}
+      defaultHeight={640}
+      minWidth={540}
+      minHeight={380}
+      storageKey="modal_adjustments"
+      onBackdropClick={() => setIsAdjustmentsOpen(false)}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -115,9 +122,9 @@ export const AdjustmentsModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
           {/* Add Adjustment Form */}
-          <div className="w-80 bg-slate-950/40 border-r border-slate-800 p-4 space-y-3 text-xs overflow-y-auto">
+          <div className="w-full md:w-72 lg:w-80 shrink-0 bg-slate-950/40 border-b md:border-b-0 md:border-r border-slate-800 p-4 space-y-3 text-xs overflow-y-auto max-h-64 md:max-h-none">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Record New Entry</h4>
             <div>
               <label className="text-slate-400 block mb-1">Target Account</label>
@@ -281,8 +288,7 @@ export const AdjustmentsModal: React.FC = () => {
             </table>
           </div>
         </div>
-      </div>
-    </div>
+    </ResizableModal>
   );
 };
 

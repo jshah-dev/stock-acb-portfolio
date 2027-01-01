@@ -150,8 +150,8 @@ export const UploadView: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-auto p-4 flex flex-col gap-4 max-w-4xl mx-auto w-full">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+    <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4 flex flex-col gap-4 max-w-5xl mx-auto w-full">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 sm:gap-5">
         <div>
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <UploadCloud className="w-5 h-5 text-emerald-400" />

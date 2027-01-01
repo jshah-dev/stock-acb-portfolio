@@ -4,6 +4,7 @@ import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
 import { Transaction } from '../types/models';
 import { Tooltip } from './ui/Tooltip';
+import { ResizableModal } from './ui/ResizableModal';
 import {
   X,
   Search,
@@ -205,8 +206,14 @@ export const AuditModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+    <ResizableModal
+      defaultWidth={1040}
+      defaultHeight={680}
+      minWidth={560}
+      minHeight={380}
+      storageKey="modal_audit"
+      onBackdropClick={handleClose}
+    >
         {/* Header */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div>
@@ -236,7 +243,7 @@ export const AuditModal: React.FC = () => {
         </div>
 
         {/* Search Bar & Actions */}
-        <div className="p-3 pr-4 sm:pr-8 md:pr-12 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between gap-4">
+        <div className="p-3 pr-8 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
           <div className="relative flex-1 max-w-sm">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -583,8 +590,7 @@ export const AuditModal: React.FC = () => {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </ResizableModal>
   );
 };
 

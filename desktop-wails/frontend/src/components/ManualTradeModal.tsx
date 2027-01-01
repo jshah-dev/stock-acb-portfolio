@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/ipc';
 import { useStore } from '../store/useStore';
+import { ResizableModal } from './ui/ResizableModal';
 import { PlusCircle, X, Sparkles, TrendingUp, Coins, CheckCircle2 } from 'lucide-react';
 
 export const ManualTradeModal: React.FC = () => {
@@ -95,8 +96,14 @@ export const ManualTradeModal: React.FC = () => {
   if (!isAddTradeOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col">
+    <ResizableModal
+      defaultWidth={500}
+      defaultHeight={600}
+      minWidth={360}
+      minHeight={380}
+      storageKey="modal_manual_trade"
+      onBackdropClick={() => setIsAddTradeOpen(false)}
+    >
         {/* Header with Segmented Tab Switcher */}
         <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-800">
@@ -138,7 +145,7 @@ export const ManualTradeModal: React.FC = () => {
         {/* Tab 1: Manual Stock Trade Form */}
         {/* ------------------------------------------------------------- */}
         {entryModalTab === 'trade' && (
-          <div className="p-5 space-y-3.5 text-xs">
+          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3.5 text-xs">
             {/* Account */}
             <div>
               <label className="text-slate-400 block mb-1">Target Family Account</label>
@@ -279,7 +286,7 @@ export const ManualTradeModal: React.FC = () => {
         {/* Tab 2: Manual Dividend Payout Form */}
         {/* ------------------------------------------------------------- */}
         {entryModalTab === 'dividend' && (
-          <div className="p-5 space-y-3.5 text-xs">
+          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3.5 text-xs">
             {/* Account */}
             <div>
               <label className="text-slate-400 block mb-1">Target Family Account</label>
@@ -390,7 +397,6 @@ export const ManualTradeModal: React.FC = () => {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </ResizableModal>
   );
 };

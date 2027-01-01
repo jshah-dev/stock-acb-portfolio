@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
     <>
       <header className="bg-slate-900 border-b border-slate-800 shadow-md shrink-0 flex flex-col">
         {/* ROW 1: Brand Logo, Segmented View Navigation Tabs, Primary Action Buttons */}
-        <div className="px-4 py-2 flex items-center justify-between flex-wrap gap-3">
+        <div className="px-3 sm:px-4 py-2 flex items-center justify-between flex-wrap gap-2">
           {/* Left: Brand Logo & Title */}
           <div className="flex items-center gap-2.5 shrink-0">
             <img
@@ -86,7 +86,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Center: Segmented View Navigation Tabs */}
-          <nav className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 shrink-0">
+          <nav className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 overflow-x-auto max-w-full">
             <button
               onClick={() => setActiveTab('holdings')}
               className={`flex items-center gap-1.5 h-7 px-3 rounded-md text-xs font-medium transition-all cursor-pointer ${
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* ROW 2: Utility & Management Ribbon + Cutoff Date Filter */}
-        <div className="pl-4 pr-10 sm:pr-16 md:pr-24 lg:pr-32 py-1.5 bg-slate-950/70 border-t border-slate-800/80 flex items-center justify-between flex-wrap gap-2 text-xs">
+        <div className="px-3 sm:px-4 py-1.5 bg-slate-950/70 border-t border-slate-800/80 flex items-center justify-between flex-wrap gap-2 text-xs">
           {/* Left: Management Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
