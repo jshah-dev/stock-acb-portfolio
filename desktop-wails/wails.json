@@ -1,0 +1,21 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "StockACBPortfolioTracker",
+  "outputfilename": "PortfolioTrckrV2",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "http://localhost:34115",
+  "author": {
+    "name": "Jigar Shah",
+    "email": ""
+  },
+  "info": {
+    "companyName": "House Money",
+    "productName": "Stock ACB Portfolio Tracker",
+    "productVersion": "2.0.0",
+    "copyright": "Copyright 2026",
+    "comments": "Offline institutional-grade ACB and House Money Tracker"
+  }
+}
+

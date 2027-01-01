@@ -1,4 +1,4 @@
-name: Build Windows Application
+name: Build Windows Application (v2 Wails)
 
 on:
   workflow_dispatch:
@@ -7,31 +7,56 @@ on:
       - 'v*'
 
 jobs:
-  test:
-    name: Run Test Suite
+  test-go:
+    name: Go Vet & Unit Tests
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop-wails
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - name: Set up Go
+        uses: actions/setup-go@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
+          go-version-file: desktop-wails/go.mod
+          cache-dependency-path: desktop-wails/go.sum
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run Go tests
+        run: go test -v -count=1 ./pkg/...
+
+  test-frontend:
+    name: Frontend Typecheck & Build
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop-wails/frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: desktop-wails/frontend/package-lock.json
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
+        run: npm ci
 
-      - name: Run pytest
+      - name: Typecheck & Build
         run: |
-          python -m pytest -v
+          npx tsc --noEmit
+          npm run build
 
   build-windows:
-    name: Package Windows Executable & Installer
-    needs: test
+    name: Package Windows Executable & Installer (v2)
+    needs: [test-go, test-frontend]
     runs-on: windows-latest
     permissions:
       contents: write
@@ -39,59 +64,75 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - name: Set up Go
+        uses: actions/setup-go@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
+          go-version-file: desktop-wails/go.mod
+          cache-dependency-path: desktop-wails/go.sum
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python -m pip install pyinstaller
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: desktop-wails/frontend/package-lock.json
 
-      - name: Build with PyInstaller
-        shell: cmd
+      - name: Build frontend bundle
+        working-directory: desktop-wails/frontend
         run: |
-          pyinstaller --noconfirm --onedir --windowed ^
-            --name "StockACBPortfolioTracker" ^
-            --icon "app_icon.ico" ^
-            --version-file "file_version_info.txt" ^
-            --add-data "portfolio_tracker\ui\assets;portfolio_tracker\ui\assets" ^
-            --collect-submodules "portfolio_tracker" ^
-            --collect-data "PySide6" ^
-            --hidden-import "PySide6.QtCharts" ^
-            --hidden-import "openpyxl" ^
-            --hidden-import "pandas" ^
-            portfolio_tracker\main.py
+          npm ci
+          npm run build
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+      - name: Build Windows executable with Wails
+        working-directory: desktop-wails
+        run: wails build -clean -platform windows/amd64 -s -m -trimpath -webview2 download
 
       - name: Install Inno Setup
         run: choco install innosetup -y
 
-      - name: Compile Inno Setup Setup Wizard
+      - name: Compile Inno Setup Wizard
         shell: pwsh
         run: |
-          if (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
-            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
-          } elseif (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe") {
-            & "C:\Program Files\Inno Setup 6\ISCC.exe" installer.iss
-          } else {
-            iscc installer.iss
+          $isccArgs = @("desktop-wails\build\windows\installer.iss")
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $tagVer = $env:GITHUB_REF.Substring("refs/tags/v".Length)
+            if ($tagVer -match '^\d+\.\d+\.\d+$') {
+              $isccArgs = @("/DMyAppVersion=$tagVer") + $isccArgs
+            }
           }
 
-      - name: Upload Setup Wizard Artifact
+          if (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @isccArgs
+          } elseif (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files\Inno Setup 6\ISCC.exe" @isccArgs
+          } else {
+            & iscc @isccArgs
+          }
+
+      - name: Upload Windows Setup Installer Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: StockACBPortfolioTracker-Windows-Setup
-          path: installer_output/StockACBPortfolioTrackerSetup.exe
+          name: PortfolioTrckrV2-Windows-Setup
+          path: desktop-wails/build/bin/PortfolioTrckrV2Setup.exe
           if-no-files-found: error
 
-      - name: Attach Installer to GitHub Release (on version tag)
+      - name: Upload Windows Standalone Executable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PortfolioTrckrV2-Windows-Portable
+          path: desktop-wails/build/bin/PortfolioTrckrV2.exe
+          if-no-files-found: error
+
+      - name: Attach Artifacts to GitHub Release (on version tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: installer_output/StockACBPortfolioTrackerSetup.exe
+          files: |
+            desktop-wails/build/bin/PortfolioTrckrV2Setup.exe
+            desktop-wails/build/bin/PortfolioTrckrV2.exe
           draft: false
           prerelease: false
           generate_release_notes: false

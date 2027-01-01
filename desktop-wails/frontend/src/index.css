@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+/* Custom Scrollbar for desktop data tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* =========================================================================
+   HIGH-CONTRAST LIGHT MODE THEME SPECIFICATION
+   ========================================================================= */
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html:not(.dark) body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Scrollbars in Light Mode */
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Surfaces, Containers & Panels */
+html:not(.dark) .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+}
+
+html:not(.dark) .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .bg-slate-950\/40,
+html:not(.dark) .bg-slate-950\/50,
+html:not(.dark) .bg-slate-950\/60,
+html:not(.dark) .bg-slate-950\/70,
+html:not(.dark) .bg-slate-950\/80 {
+  background-color: #f8fafc !important;
+}
+
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/90,
+html:not(.dark) .bg-slate-900\/95 {
+  background-color: #ffffff !important;
+}
+
+/* Table Headers & Toolbars */
+html:not(.dark) thead.bg-slate-950,
+html:not(.dark) thead {
+  background-color: #f1f5f9 !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+html:not(.dark) thead th {
+  color: #1e293b !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Table Rows & Hovers */
+html:not(.dark) .hover\:bg-slate-800:hover,
+html:not(.dark) .hover\:bg-slate-800\/40:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* High Contrast Borders */
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/60,
+html:not(.dark) .border-slate-800\/70,
+html:not(.dark) .border-slate-800\/80,
+html:not(.dark) .border-slate-700,
+html:not(.dark) .border-slate-700\/80 {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* High Contrast Text Rules (Exclude colored action buttons) */
+html:not(.dark) td.text-white,
+html:not(.dark) th.text-white,
+html:not(.dark) span.text-white,
+html:not(.dark) div.text-white,
+html:not(.dark) h1.text-white,
+html:not(.dark) h2.text-white,
+html:not(.dark) h3.text-white,
+html:not(.dark) h4.text-white,
+html:not(.dark) p.text-white,
+html:not(.dark) strong,
+html:not(.dark) b,
+html:not(.dark) strong.text-white,
+html:not(.dark) b.text-white,
+html:not(.dark) label.text-white {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Form Controls (Inputs, Selects, Dropdowns) */
+html:not(.dark) input[type="text"],
+html:not(.dark) input[type="number"],
+html:not(.dark) input[type="date"],
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 500 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Primary Action Buttons MUST Keep Crisp Pure White Text */
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .bg-emerald-600:hover,
+html:not(.dark) .bg-amber-600,
+html:not(.dark) .bg-amber-600:hover,
+html:not(.dark) .bg-rose-600,
+html:not(.dark) .bg-rose-600:hover,
+html:not(.dark) .bg-blue-600,
+html:not(.dark) .bg-blue-600:hover {
+  color: #ffffff !important;
+}
+
+html:not(.dark) .bg-emerald-600 *,
+html:not(.dark) .bg-amber-600 *,
+html:not(.dark) .bg-rose-600 *,
+html:not(.dark) .bg-blue-600 * {
+  color: #ffffff !important;
+}
+
+/* Neutral Buttons in Light Mode */
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/90 {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+html:not(.dark) .bg-slate-800:hover,
+html:not(.dark) .bg-slate-800\/90:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Semantic Badges & Values on Light Backgrounds */
+/* Green / Emerald (Profits / Risk Free) */
+html:not(.dark) .text-emerald-400 {
+  color: #047857 !important;
+}
+html:not(.dark) .text-emerald-300 {
+  color: #065f46 !important;
+}
+html:not(.dark) .bg-emerald-950,
+html:not(.dark) .bg-emerald-950\/20,
+html:not(.dark) .bg-emerald-950\/30,
+html:not(.dark) .bg-emerald-950\/40,
+html:not(.dark) .bg-emerald-950\/50,
+html:not(.dark) .bg-emerald-950\/70,
+html:not(.dark) .bg-emerald-950\/80 {
+  background-color: #ecfdf5 !important;
+}
+html:not(.dark) .border-emerald-800,
+html:not(.dark) .border-emerald-800\/60,
+html:not(.dark) .border-emerald-800\/80 {
+  border-color: #6ee7b7 !important;
+}
+
+/* Amber / Gold (Dividends / Warnings) */
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400 {
+  color: #b45309 !important;
+}
+html:not(.dark) .fy-badge {
+  background-color: #fef3c7 !important;
+  color: #78350f !important;
+  border-color: #fcd34d !important;
+  font-weight: 700 !important;
+}
+html:not(.dark) .bg-amber-950,
+html:not(.dark) .bg-amber-950\/20,
+html:not(.dark) .bg-amber-950\/30,
+html:not(.dark) .bg-amber-950\/40,
+html:not(.dark) .bg-amber-950\/50,
+html:not(.dark) .bg-amber-950\/60,
+html:not(.dark) .bg-amber-950\/70,
+html:not(.dark) .bg-amber-950\/80 {
+  background-color: #fffbeb !important;
+}
+html:not(.dark) .border-amber-800,
+html:not(.dark) .border-amber-800\/60,
+html:not(.dark) .border-amber-800\/70,
+html:not(.dark) .border-amber-800\/80 {
+  border-color: #fcd34d !important;
+}
+
+/* Red / Rose (Losses / Sells) */
+html:not(.dark) .text-rose-400,
+html:not(.dark) .text-rose-300 {
+  color: #b91c1c !important;
+}
+html:not(.dark) .bg-rose-950,
+html:not(.dark) .bg-rose-950\/20,
+html:not(.dark) .bg-rose-950\/30,
+html:not(.dark) .bg-rose-950\/40,
+html:not(.dark) .bg-rose-950\/50 {
+  background-color: #fef2f2 !important;
+}
+html:not(.dark) .border-rose-900,
+html:not(.dark) .border-rose-800,
+html:not(.dark) .border-rose-800\/60 {
+  border-color: #fca5a5 !important;
+}
+
+/* Purple (Aliases / Adjustments) */
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-400 {
+  color: #6d28d9 !important;
+}
+html:not(.dark) .bg-purple-950,
+html:not(.dark) .bg-purple-950\/80 {
+  background-color: #f5f3ff !important;
+}
+html:not(.dark) .border-purple-800,
+html:not(.dark) .border-purple-800\/60 {
+  border-color: #c4b5fd !important;
+}
+
+/* Cyan (Accounts / Database) */
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .text-cyan-300 {
+  color: #0369a1 !important;
+}
+html:not(.dark) .bg-cyan-950 {
+  background-color: #f0f9ff !important;
+}
+html:not(.dark) .border-cyan-800,
+html:not(.dark) .border-cyan-800\/80 {
+  border-color: #7dd3fc !important;
+}
+
+/* Blue (Trades / History / Active Badges) */
+html:not(.dark) .text-blue-300,
+html:not(.dark) .text-blue-400 {
+  color: #1e40af !important;
+}
+html:not(.dark) .bg-blue-500\/10,
+html:not(.dark) .bg-blue-500\/20 {
+  background-color: #dbeafe !important;
+}
+html:not(.dark) .border-blue-500\/30,
+html:not(.dark) .border-blue-500\/40 {
+  border-color: #93c5fd !important;
+}
+
+/* =========================================================================
+   HIGH-CONTRAST TOOLTIPS (LIGHT & DARK MODE)
+   ========================================================================= */
+.echarts-highcontrast-tooltip {
+  border-radius: 8px !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+}
+
+/* Light Mode: Clean crisp White tooltip with dark charcoal text & crisp border */
+html:not(.dark) .echarts-highcontrast-tooltip {
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -4px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dark Mode: Elevated Slate-800 card with slate-600 border and pure white text */
+html.dark .echarts-highcontrast-tooltip {
+  background-color: #1e293b !important;
+  border: 1.5px solid #475569 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* =========================================================================
+   APPLICATION FLOATING HOVER TOOLTIPS (TABLES, BADGES, BUTTONS)
+   ========================================================================= */
+.app-custom-tooltip {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Light Mode: Crisp White card with soft slate border and dark charcoal text */
+html:not(.dark) .app-custom-tooltip-bubble {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dark Mode: Elevated Slate-800 card with crisp Slate-600 border and pure white text */
+html.dark .app-custom-tooltip-bubble {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1.5px solid #475569 !important;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.6) !important;
+}
+
+

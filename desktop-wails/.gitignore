@@ -1,0 +1,26 @@
+# Binaries
+PortfolioTrckrV2
+PortfolioTrckrV2.exe
+StockACBPortfolioTracker
+StockACBPortfolioTracker.exe
+stock-acb-tracker
+*.app
+*.dmg
+build/bin/
+
+# Node & Frontend
+frontend/node_modules/
+frontend/package.json.md5
+frontend/dist/*
+!frontend/dist/.gitkeep
+
+# SQLite databases & local runtime dirs
+*.db
+*.db-wal
+*.db-shm
+backups/
+.stockacbportfoliotrackergo/
+
+# OS specific
+.DS_Store
+Thumbs.db

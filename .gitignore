@@ -8,9 +8,9 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+/build/
 develop-eggs/
-dist/
+/dist/
 downloads/
 eggs/
 .eggs/
@@ -166,6 +166,7 @@ venv.bak/
 *.db-shm
 .portfoliotracker/
 .stockacbportfoliotracker/
+.stockacbportfoliotrackergo/
 test_data/
 
 # Inno Setup output & Windows executables
