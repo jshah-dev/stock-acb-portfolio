@@ -23,6 +23,14 @@ jobs:
           go-version-file: desktop-wails/go.mod
           cache-dependency-path: desktop-wails/go.sum
 
+      - name: Ensure frontend/dist placeholder exists for go:embed
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path frontend/dist | Out-Null
+          if (-not (Get-ChildItem frontend/dist -Force)) {
+            New-Item -ItemType File -Force -Path frontend/dist/.gitkeep | Out-Null
+          }
+
       - name: Run go vet
         run: go vet ./...
 
