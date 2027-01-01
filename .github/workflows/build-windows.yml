@@ -142,7 +142,7 @@ jobs:
             desktop-wails/build/bin/PortfolioTrckrV2Setup.exe
             desktop-wails/build/bin/PortfolioTrckrV2.exe
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

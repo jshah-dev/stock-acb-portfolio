@@ -22,11 +22,14 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:     "Stock ACB Portfolio Tracker",
-		Width:     1440,
-		Height:    900,
-		MinWidth:  1024,
-		MinHeight: 700,
+		Title:            "PortfolioTrckr V2 — Stock ACB Tracker",
+		Width:            1280,
+		Height:           760,
+		MinWidth:         960,
+		MinHeight:        620,
+		Frameless:        false,
+		Fullscreen:       false,
+		WindowStartState: options.Normal,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
@@ -46,7 +49,23 @@ func main() {
 		Windows: &windows.Options{
 			WebviewIsTransparent: false,
 			WindowIsTranslucent:  false,
-			BackdropType:         windows.Mica,
+			BackdropType:         windows.None,
+			Theme:                windows.Dark,
+			WindowClassName:      "PortfolioTrckrV2Window",
+			CustomTheme: &windows.ThemeSettings{
+				DarkModeTitleBar:           windows.RGB(15, 23, 42),    // Slate 900 (#0f172a)
+				DarkModeTitleBarInactive:   windows.RGB(15, 23, 42),
+				DarkModeTitleText:          windows.RGB(248, 250, 252), // Slate 50
+				DarkModeTitleTextInactive:  windows.RGB(148, 163, 184), // Slate 400
+				DarkModeBorder:             windows.RGB(30, 41, 59),    // Slate 800
+				DarkModeBorderInactive:     windows.RGB(30, 41, 59),
+				LightModeTitleBar:          windows.RGB(255, 255, 255),
+				LightModeTitleBarInactive:  windows.RGB(241, 245, 249),
+				LightModeTitleText:         windows.RGB(15, 23, 42),
+				LightModeTitleTextInactive: windows.RGB(100, 116, 139),
+				LightModeBorder:            windows.RGB(203, 213, 225),
+				LightModeBorderInactive:    windows.RGB(226, 232, 240),
+			},
 		},
 		Mac: &mac.Options{
 			TitleBar:             mac.TitleBarDefault(),

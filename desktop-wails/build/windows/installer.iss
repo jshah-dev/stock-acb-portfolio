@@ -1,7 +1,8 @@
-; Inno Setup Script for Stock ACB Portfolio Tracker v2 (Wails Desktop App)
-; Preserves all user database files in %LOCALAPPDATA%\StockACBPortfolioTrackerGo across upgrades and uninstalls.
+; Inno Setup Script for PortfolioTrckr V2 (Wails Desktop App)
+; Installs side-by-side separately from v1 (Stock ACB Portfolio Tracker) and preserves all user data
+; in %LOCALAPPDATA%\StockACBPortfolioTrackerGo across upgrades and uninstalls.
 
-#define MyAppName "Stock ACB Portfolio Tracker"
+#define MyAppName "PortfolioTrckr V2"
 #ifndef MyAppVersion
   #define MyAppVersion "2.0.0"
 #endif
@@ -10,7 +11,7 @@
 #define MyAppExeName "PortfolioTrckrV2.exe"
 
 [Setup]
-; Distinct AppId for v2 so upgrades replace binaries in-place cleanly without touching user data
+; Distinct AppId and folder for v2 so it installs cleanly alongside v1 without conflicts
 AppId={{8D6B2A1E-9C4F-4E7D-B2A5-4F3E8D1C2B9A}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
@@ -18,7 +19,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={autopf}\PortfolioTrckrV2
 DefaultGroupName={#MyAppName}
 OutputDir=..\..\build\bin
 OutputBaseFilename=PortfolioTrckrV2Setup
@@ -30,14 +31,14 @@ DisableProgramGroupPage=yes
 SetupIconFile=icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
-; Ensure running instances release SQLite/WAL file locks before upgrading binaries
+; Ensure running v2 instances release SQLite/WAL file locks before upgrading binaries
 CloseApplications=yes
-CloseApplicationsFilter=*.exe
+CloseApplicationsFilter={#MyAppExeName}
 RestartApplications=yes
 
 ; Windows File Metadata
 VersionInfoCompany={#MyAppPublisher}
-VersionInfoDescription={#MyAppName} v2 Setup
+VersionInfoDescription={#MyAppName} Setup
 VersionInfoVersion={#MyAppVersion}.0
 VersionInfoCopyright=Copyright (C) 2026 {#MyAppPublisher} ({#MyAppURL})
 

@@ -291,7 +291,7 @@ export const Navbar: React.FC = () => {
             onClick={() => api.revealInFinder(exportToast.path)}
             className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 rounded text-white font-semibold text-[11px] whitespace-nowrap shadow-sm transition-colors cursor-pointer"
           >
-            Show in Finder
+            Open Folder
           </button>
           <button
             onClick={() => setExportToast(null)}
